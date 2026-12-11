@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install the Magnetar toolchain
         run: rustup toolchain install 1.100.0 --profile minimal --target wasm32-unknown-unknown
-      - uses: taiki-e/install-action@535129b7a29482ee204792afa088ac24c32841b6 # wasm-tools
+      - uses: taiki-e/install-action@326a9b8e206e985df4abb22a58e629bdd7dc53f5 # wasm-tools
       - name: Build and validate the encoder Component
         run: |
           cargo +1.100.0 build --locked --release --target wasm32-unknown-unknown
