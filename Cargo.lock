@@ -95,13 +95,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "magnetar-component-api"
+version = "0.1.0"
+source = "git+https://github.com/astorise/magnetar-component-api?rev=3cbed16264a49dadc800a952d11e5fe3f0a5dcad#3cbed16264a49dadc800a952d11e5fe3f0a5dcad"
+dependencies = [
+ "wit-bindgen",
+]
+
+[[package]]
 name = "magnetar-component-modernbert"
 version = "0.1.0"
 dependencies = [
  "libm",
+ "magnetar-component-api",
  "serde",
  "serde_json",
- "wit-bindgen",
 ]
 
 [[package]]

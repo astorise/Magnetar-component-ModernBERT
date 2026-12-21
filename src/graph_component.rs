@@ -1,15 +1,13 @@
 //! WebAssembly Component producing a single-sequence ModernBERT encoder graph.
 
-wit_bindgen::generate!({
-    path: "wit/model-component-graph.wit",
-    world: "encoder-component-graph-producer",
-});
-
-use magnetar::model_component_graph::graph_builder::{
-    Attribute, AttributeValue, GraphPhase, TensorShape, add_node, begin_graph, declare_input,
-    finish_graph, weight_edge,
+use magnetar_component_api::v1_12::encoder::{
+    Guest, export,
+    magnetar::model_component_graph::graph_builder::{
+        Attribute, AttributeValue, GraphPhase, TensorShape, add_node, begin_graph, declare_input,
+        finish_graph, weight_edge,
+    },
+    magnetar::model_component_graph::model_config::{self, EncoderSettings},
 };
-use magnetar::model_component_graph::model_config::{self, EncoderSettings};
 
 fn shape(dimensions: Vec<u64>) -> TensorShape {
     TensorShape { dimensions }
